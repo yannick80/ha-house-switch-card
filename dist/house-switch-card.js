@@ -4,7 +4,7 @@
 (function () {
 "use strict";
 const CARD = "house-switch-card";
-const VERSION = "0.0.0";
+const VERSION = "0.1.0";
 const HOLD_MS = 500;
 const SYMBOLS = ["tv", "lamp", "power"];
 
