@@ -1,0 +1,6 @@
+{
+  "name": "House Switch Card",
+  "filename": "house-switch-card.js",
+  "homeassistant": "2024.12.0",
+  "render_readme": true
+}

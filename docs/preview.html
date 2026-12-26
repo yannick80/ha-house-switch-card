@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- The real card from dist/ with a mocked ha-card and made-up states. Not Home Assistant itself.
+     ?theme=light  ?lang=en  ?width=460  ?height=120
+     README images: sh docs/render-previews.sh
+     The keys work: a tap toggles the made-up state. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+  body { margin: 0; padding: 16px; background: #111; color: #9b9b9b; font: 12px/1.4 Roboto, -apple-system, "Segoe UI", sans-serif; }
+  body.light { background: #e8eaed; color: #555; }
+  .case { margin: 0 0 14px; }
+  .case p { margin: 0 0 4px; }
+  .row { display: flex; }
+  .cell { flex: 1 1 0; margin-right: 8px; }
+  .cell:last-child { margin-right: 0; }
+</style>
+</head>
+<body>
+<div id="cards"></div>
+<script type="module">
+  customElements.define("ha-card", class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: "open" }).innerHTML =
+        `<style>:host{display:block;background:var(--ha-card-background,#fff);border:1px solid var(--ha-card-border-color,#e0e0e0);border-radius:12px}</style><slot></slot>`;
+    }
+  });
+  await import("../dist/house-switch-card.js");
+  const q = new URLSearchParams(location.search);
+  const light = q.get("theme") === "light";
+  document.body.classList.toggle("light", light);
+  const vars = light
+    ? { "ha-card-background": "#fff", "primary-text-color": "#212121", "secondary-text-color": "#727272", "ha-card-border-color": "rgba(0,0,0,0.12)", "primary-color": "#03a9f4" }
+    : { "ha-card-background": "#1c1c1c", "primary-text-color": "#e1e1e1", "secondary-text-color": "#9b9b9b", "ha-card-border-color": "rgba(225,225,225,0.12)", "primary-color": "#03a9f4" };
+  Object.keys(vars).forEach((k) => document.documentElement.style.setProperty(`--${k}`, vars[k]));
+  const width = Number(q.get("width") || 460);
+  const height = Number(q.get("height") || 120);
+  const en = q.get("lang") === "en";
+  const TV = { entity: "switch.tv", name: en ? "Television" : "Fernseher" };
+  const LAMP = { entity: "light.room", name: en ? "Light" : "Licht" };
+  const CASES = [
+    [en ? "Both on" : "Beide an", [[TV, "on"], [LAMP, "on"]]],
+    [en ? "Both off" : "Beide aus", [[TV, "off"], [LAMP, "off"]]],
+    [en ? "A coloured light, and a plain switch" : "Farbiges Licht und ein einfacher Schalter", [[LAMP, "on", { rgb_color: [120, 150, 255] }], [{ entity: "switch.socket" }, "on"]]],
+    [en ? "Not reachable, switch off" : "Nicht erreichbar, Schalter aus", [[TV, "unavailable"], [{ entity: "switch.socket" }, "off"]]],
+    [en ? "One row high" : "Eine Zeile hoch", [[TV, "on"], [LAMP, "on"], [{ entity: "switch.socket" }, "off"]], 56],
+  ];
+  const root = document.getElementById("cards");
+  CASES.forEach(([title, cards, h]) => {
+    const box = document.createElement("div");
+    box.className = "case"; box.style.width = width + "px";
+    box.innerHTML = `<p>${title}</p><div class="row"></div>`;
+    cards.forEach(([config, state, attributes]) => {
+      const cell = document.createElement("div");
+      cell.className = "cell"; cell.style.height = (h || height) + "px";
+      const card = document.createElement("house-switch-card");
+      card.setConfig(config);
+      const st = { state, attributes: attributes || {} };
+      const paint = () => {
+        card.hass = {
+          locale: { language: en ? "en" : "de" }, themes: { darkMode: !light },
+          states: { [config.entity]: st },
+          callService: (domain, service, data) => {
+            console.log(domain, service, JSON.stringify(data));
+            if (st.state === "unavailable") return;
+            st.state = st.state === "on" ? "off" : "on";
+            paint();
+          },
+        };
+      };
+      paint();
+      card.addEventListener("hass-more-info", (ev) => console.log("more-info", ev.detail.entityId));
+      cell.appendChild(card);
+      box.querySelector(".row").appendChild(cell);
+    });
+    root.appendChild(box);
+  });
+</script>
+</body>
+</html>
