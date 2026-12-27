@@ -22,7 +22,7 @@ A Home Assistant dashboard card for things that are only switched on and off: a 
 - **Lamp:** the shade is grey while it is off and glows while it is on. A coloured light paints it in its own colour.
 - **Ceiling light:** a flat panel under the ceiling, its light falls down.
 - **Light strip:** a band of LEDs laid in a loop.
-- **Light bar, left and right:** a standing bar that shines to one side, as a pair to the left and right of a screen.
+- **Light bar, left and right:** a standing bar that shines to one side; as a pair to the left and right of a screen they shine outwards.
 - **Desk:** a desk with a monitor; the screen lights up.
 - **Game controller:** its keys light up in the theme's accent colour.
 - **Power sign:** for everything else; it takes the theme's accent colour while on.
