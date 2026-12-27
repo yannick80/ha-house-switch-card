@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+## 0.2.2 - 2026-12-27
+
 ### Changed
 
 - The light bars stand in the middle of the key; left and right differ
