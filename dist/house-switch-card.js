@@ -182,10 +182,11 @@ const DRAW = {
   bar(svg, defs, mirror) {
     gradient(defs, "linearGradient", "beam", { x1: "0", y1: "0", x2: "1", y2: "0" }, [["0", "var(--sw-light)", 1], ["1", "var(--sw-light)", 0]]);
     const g = svgEl("g", mirror ? { transform: "translate(64 0) scale(-1 1)" } : {}, svg);
-    svgEl("path", { class: "glow", d: "M27 11L63 2v60L27 51z", fill: "url(#beam)" }, g);
-    svgEl("rect", { class: "body", x: 11, y: 53, width: 24, height: 4, rx: 2 }, g);
-    svgEl("rect", { class: "body", x: 17, y: 7, width: 12, height: 48, rx: 6 }, g);
-    svgEl("rect", { class: "shade", x: 23, y: 11, width: 4, height: 40, rx: 2 }, g);
+    // the bar stands in the middle; only the side it shines to differs
+    svgEl("path", { class: "glow", d: "M36 11L64 3v58L36 51z", fill: "url(#beam)" }, g);
+    svgEl("rect", { class: "body", x: 20, y: 53, width: 24, height: 4, rx: 2 }, g);
+    svgEl("rect", { class: "body", x: 26, y: 7, width: 12, height: 48, rx: 6 }, g);
+    svgEl("rect", { class: "shade", x: 32, y: 11, width: 4, height: 40, rx: 2 }, g);
   },
   // a desk with a monitor on it
   desk(svg, defs) {
