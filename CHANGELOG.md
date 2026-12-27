@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-27
+
 ### Changed
 
 - The two light bars swapped their direction: as a pair they now shine
