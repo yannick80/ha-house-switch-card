@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+
+- The two light bars swapped their direction: as a pair they now shine
+  outwards, away from the screen between them.
+
 ## 0.2.0 - 2026-12-27
 
 ### Added

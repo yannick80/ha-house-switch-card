@@ -175,8 +175,9 @@ const DRAW = {
     svgEl("path", { class: "band", d }, svg);
     svgEl("path", { class: "led", d }, svg);
   },
-  bar_left(svg, defs) { DRAW.bar(svg, defs, false); },
-  bar_right(svg, defs) { DRAW.bar(svg, defs, true); },
+  // as a pair they shine outwards, away from the screen between them
+  bar_left(svg, defs) { DRAW.bar(svg, defs, true); },
+  bar_right(svg, defs) { DRAW.bar(svg, defs, false); },
   // a standing light bar that shines to one side
   bar(svg, defs, mirror) {
     gradient(defs, "linearGradient", "beam", { x1: "0", y1: "0", x2: "1", y2: "0" }, [["0", "var(--sw-light)", 1], ["1", "var(--sw-light)", 0]]);
