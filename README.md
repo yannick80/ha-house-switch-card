@@ -20,6 +20,11 @@ A Home Assistant dashboard card for things that are only switched on and off: a 
 
 - **Television:** the screen is dark while it is off and lights up while it is on.
 - **Lamp:** the shade is grey while it is off and glows while it is on. A coloured light paints it in its own colour.
+- **Ceiling light:** a flat panel under the ceiling, its light falls down.
+- **Light strip:** a band of LEDs laid in a loop.
+- **Light bar, left and right:** a standing bar that shines to one side, as a pair to the left and right of a screen.
+- **Desk:** a desk with a monitor; the screen lights up.
+- **Game controller:** its keys light up in the theme's accent colour.
 - **Power sign:** for everything else; it takes the theme's accent colour while on.
 
 A tap toggles the entity. A long press opens the entity's own dialog, for example to dim a light.
@@ -73,14 +78,14 @@ In a sections view the card takes half the width and two rows, like a button car
 | Option | Default | Meaning |
 |---|---|---|
 | `entity` | required | The entity to switch |
-| `symbol` | `auto` | `tv`, `lamp` or `power`. `auto` takes the television when the entity's id or name contains "TV", "television" or "Fernseher", the lamp for a `light`, and the power sign otherwise |
+| `symbol` | `auto` | `tv`, `lamp`, `ceiling`, `strip`, `bar_left`, `bar_right`, `desk`, `gaming` or `power`. `auto` reads the entity's id and name: for a `light` "ceiling"/"Decke", "strip" and "play"/"light bar" (with "right"/"rechts" for the right one), else the lamp; "TV", "television" or "Fernseher" give the television; a switch named "desk"/"Schreibtisch" or "gaming"/"console" gives those; the power sign otherwise |
 | `name` | the entity's name | Name read out by screen readers; never shown |
 
 ## Troubleshooting & FAQ
 
 **The wrong symbol.** Set `symbol` yourself.
 
-**The lamp is yellow although the light is coloured.** The card uses the light's `rgb_color` attribute. Without it the lamp stays warm yellow.
+**The lamp is yellow although the light is coloured.** The card uses the light's `rgb_color` attribute. Without it the light symbols stay warm yellow.
 
 **The symbol is pale and a tap does nothing.** The entity is unavailable or does not exist.
 

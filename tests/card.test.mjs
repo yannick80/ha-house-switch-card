@@ -8,7 +8,7 @@ globalThis.customElements = { get: () => undefined, define: () => {} };
 globalThis.window = {};
 globalThis.document = {};
 const require = createRequire(import.meta.url);
-const { model, symbolOf } = require("../dist/house-switch-card.js");
+const { model, symbolOf, SYMBOLS, STRINGS } = require("../dist/house-switch-card.js");
 
 const hass = (id, state, attributes) => ({ locale: { language: "de" }, states: { [id]: { state, attributes: attributes || {} } } });
 
@@ -45,4 +45,22 @@ test("the label for screen readers names the entity and its state", () => {
   assert.equal(model(hass("light.x", "on", { friendly_name: "Licht" }), { entity: "light.x" }).label, "Licht: an");
   assert.equal(model(hass("light.x", "off"), { entity: "light.x", name: "Lampe" }).label, "Lampe: aus");
   assert.equal(model(hass("light.x", "unavailable"), { entity: "light.x" }).label, "light.x: nicht erreichbar");
+});
+
+test("lights and sockets are told apart by their name", () => {
+  assert.equal(symbolOf({ entity: "light.office_ceiling_panel" }, {}), "ceiling");
+  assert.equal(symbolOf({ entity: "light.x" }, { friendly_name: "Decke" }), "ceiling");
+  assert.equal(symbolOf({ entity: "light.tv_lightstrip" }, {}), "strip");
+  assert.equal(symbolOf({ entity: "light.play_links" }, {}), "bar_left");
+  assert.equal(symbolOf({ entity: "light.x" }, { friendly_name: "Play right" }), "bar_right");
+  assert.equal(symbolOf({ entity: "light.display" }, {}), "lamp");
+  assert.equal(symbolOf({ entity: "switch.socket_schreibtisch" }, {}), "desk");
+  assert.equal(symbolOf({ entity: "switch.x" }, { friendly_name: "Gaming" }), "gaming");
+  // a light on the desk stays a lamp, a socket at the ceiling a power sign
+  assert.equal(symbolOf({ entity: "light.desk" }, {}), "lamp");
+  assert.equal(symbolOf({ entity: "switch.ceiling_fan" }, {}), "power");
+});
+
+test("every symbol has a name in both languages", () => {
+  SYMBOLS.forEach((s) => { assert.ok(STRINGS.de.symbols[s], s); assert.ok(STRINGS.en.symbols[s], s); });
 });

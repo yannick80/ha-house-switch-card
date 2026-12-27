@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Added
+
+- Six more symbols: a ceiling light, a light strip, a light bar (left and
+  right), a desk and a game controller. The light symbols take the colour
+  of a coloured light.
+
+### Changed
+
+- `symbol: auto` now also picks these from the name: lights named ceiling,
+  strip or play/light bar, switches named desk or gaming/console. Set
+  `symbol` to keep another one.
+
 ## 0.1.0 - 2026-12-26
 
 ### Added

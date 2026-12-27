@@ -40,7 +40,17 @@
   const en = q.get("lang") === "en";
   const TV = { entity: "switch.tv", name: en ? "Television" : "Fernseher" };
   const LAMP = { entity: "light.room", name: en ? "Light" : "Licht" };
+  const ROOM = [
+    [{ entity: "light.ceiling", name: en ? "Ceiling" : "Decke" }, { rgb_color: [255, 214, 150] }],
+    [{ entity: "light.strip", name: "Lightstrip" }, { rgb_color: [190, 120, 255] }],
+    [{ entity: "light.play_left", name: en ? "Play left" : "Play links" }, { rgb_color: [90, 160, 255] }],
+    [{ entity: "light.play_right", name: en ? "Play right" : "Play rechts" }, { rgb_color: [255, 110, 150] }],
+    [{ entity: "switch.desk", name: en ? "Desk" : "Schreibtisch" }],
+    [{ entity: "switch.gaming", name: "Gaming" }],
+  ];
   const CASES = [
+    [en ? "Ceiling light, light strip, light bars, desk, game console: on" : "Deckenleuchte, Lichtband, Lichtleisten, Schreibtisch, Spielkonsole: an", ROOM.map((r) => [r[0], "on", r[1]])],
+    [en ? "The same, off" : "Dieselben, aus", ROOM.map((r) => [r[0], "off"])],
     [en ? "Both on" : "Beide an", [[TV, "on"], [LAMP, "on"]]],
     [en ? "Both off" : "Beide aus", [[TV, "off"], [LAMP, "off"]]],
     [en ? "A coloured light, and a plain switch" : "Farbiges Licht und ein einfacher Schalter", [[LAMP, "on", { rgb_color: [120, 150, 255] }], [{ entity: "switch.socket" }, "on"]]],
