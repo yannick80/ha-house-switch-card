@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+### Changed
+
+- The light bars stand in the middle of the key; left and right differ
+  only in the side they shine to.
+
 ## 0.2.1 - 2026-12-27
 
 ### Changed
