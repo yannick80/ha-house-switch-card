@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-27
+
 ### Added
 
 - Six more symbols: a ceiling light, a light strip, a light bar (left and
