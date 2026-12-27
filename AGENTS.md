@@ -2,7 +2,8 @@
 
 Dashboard card for one entity that is only switched on and off: a key
 without a label, as large as a button card, with one drawn symbol
-(television, lamp or power sign) that lights up while the entity is on.
+(television, lamp, ceiling light, light strip, light bar, desk, game
+controller or power sign) that lights up while the entity is on.
 Distributed through HACS as a **Dashboard** (plugin) repository. Sister
 project of ha-house-cover-card and ha-house-room-card; same rules.
 
